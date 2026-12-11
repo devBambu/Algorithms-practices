@@ -1,21 +1,16 @@
 func solution(_ arr:[Int]) -> Int {
-    var numbers = arr.sorted(by: <)
-    var result = 1
-    var num = 2
-    
-    while !numbers.allSatisfy({ $0 == 1 }) {
-        let prev = numbers
-        
-        numbers = numbers.map { target in 
-                    target % num == 0 ? target / num : target
-                  }
-        
-        if prev != numbers {
-            result *= num
-        } else {
-            num += 1
-        }
+    return arr.reduce(1) { result, num in
+        lcm(result, num)
     }
     
-    return result
+    // gcd = gcd(a, gcd(b, c))
+    func gcd(_ a: Int, _ b: Int) -> Int {
+        return b == 0 ? a : gcd(b, a % b)
+    }
+    
+    // lcm = lcm(a, lcm(b, c))
+    func lcm(_ a: Int, _ b: Int) -> Int {
+        let gcd = gcd(a, b)
+        return (a * b) / gcd
+    }
 }
