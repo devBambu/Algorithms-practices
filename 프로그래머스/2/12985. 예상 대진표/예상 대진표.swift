@@ -4,7 +4,7 @@ func solution(_ n:Int, _ a:Int, _ b:Int) -> Int
 {
     var (players, a, b) = (n, a, b)
     var round = 0
-    
+
     while players > 1 {
         let half = players / 2
         
@@ -15,8 +15,8 @@ func solution(_ n:Int, _ a:Int, _ b:Int) -> Int
             players = half
             round += 1
             
-            a = a % 2 == 0 ? a / 2 : (a + 1) / 2
-            b = b % 2 == 0 ? b / 2 : (b + 1) / 2
+            a = (a + 1) / 2
+            b = (b + 1) / 2
         } else { // a와 b가 다른 블럭에 있을 경우
             return Int(log2(Double(players)))
         }
