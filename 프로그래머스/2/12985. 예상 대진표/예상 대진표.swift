@@ -5,15 +5,12 @@ func solution(_ n:Int, _ a:Int, _ b:Int) -> Int
     var (players, a, b) = (n, a, b)
     var round = 0
 
-    while players > 1 {
+    while a != b {
         let half = players / 2
         
-        // a와 b가 게임을 하게 되는 경우
-        if (abs(a - b) == 1) && ([a, b].max()! % 2 == 0) {
-            return round + 1
-        } else if (a <= half) == (b <= half) { // a와 b가 같은 블럭에 있을 경우
-            players = half
+        if (a <= half) == (b <= half) { // a와 b가 같은 블럭에 있을 경우
             round += 1
+            players = half
             
             a = (a + 1) / 2
             b = (b + 1) / 2
@@ -22,5 +19,5 @@ func solution(_ n:Int, _ a:Int, _ b:Int) -> Int
         }
     }
     
-    return 1
+    return round
 }
